@@ -246,4 +246,8 @@ const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 const inputName = readdirSync(inputDir)[0];
 const answer = solve(readFileSync(inputDir + '/' + inputName));
-writeFileSync(outputDir + '/' + inputName.replace(/\.in$/, '.out'), answer);
+// The input is "<id>.in"; the answer goes to "<id>.out" beside it.
+const outputName = inputName.endsWith('.in')
+  ? inputName.slice(0, -3) + '.out'
+  : inputName + '.out';
+writeFileSync(outputDir + '/' + outputName, answer);
